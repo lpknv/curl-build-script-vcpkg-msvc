@@ -1,7 +1,7 @@
 @echo off
 
 taskkill /f /im servers.exe >nul 2>&1
-taskkill /f /im curl.exe
+taskkill /f /im curl.exe >nul 2>&1
 
 cls
 setlocal
@@ -17,6 +17,28 @@ set "RED=%ESC%[91m"
 set "RESET=%ESC%[0m"
 set "BUILD_DIR=build"
 
+set "VCPKG_ROOT=C:/vcpkg-2026.06.24"
+
+where git >nul 2>&1
+if %errorlevel% neq 0 (
+    echo %RED%[ERROR] Git not found. Install: winget install Git.Git%RESET%
+    exit /b 1
+)
+
+where cmake >nul 2>&1
+if %errorlevel% neq 0 (
+    echo %RED%[ERROR] CMake not found. Install: winget install Kitware.CMake%RESET%
+    exit /b 1
+)
+
+if not exist "%VCPKG_ROOT%/vcpkg.exe" (
+    echo %RED%[ERROR] vcpkg not found at %VCPKG_ROOT%.%RESET%
+    echo Install it with:
+    echo   git clone https://github.com/microsoft/vcpkg.git %VCPKG_ROOT%
+    echo   %VCPKG_ROOT%/bootstrap-vcpkg.bat
+    exit /b 1
+)
+
 echo %CYAN%[1/4] Cleaning build directory...%RESET%
 if exist %BUILD_DIR% (
     echo %GRAY%Running: rmdir /s /q %BUILD_DIR%%RESET%
@@ -25,7 +47,7 @@ if exist %BUILD_DIR% (
 
 echo %CYAN%[2/4] Configuring CMake...%RESET%
 echo %GRAY%Running: cmake --fresh -B %BUILD_DIR% ...%RESET%
-cmake --fresh -B %BUILD_DIR% -DCMAKE_TOOLCHAIN_FILE=C:/vcpkg-2026.06.24/scripts/buildsystems/vcpkg.cmake -DCMAKE_IGNORE_PREFIX_PATH=C:/msys64/ucrt64 -DBUILD_SHARED_LIBS=OFF -DCURL_USE_SCHANNEL=ON -DUSE_WIN32_IDN=ON
+cmake --fresh -B %BUILD_DIR% -DCMAKE_TOOLCHAIN_FILE=%VCPKG_ROOT%/scripts/buildsystems/vcpkg.cmake -DCMAKE_IGNORE_PREFIX_PATH=C:/msys64/ucrt64 -DBUILD_SHARED_LIBS=OFF -DCURL_USE_SCHANNEL=ON -DUSE_WIN32_IDN=ON
 
 if %errorlevel% neq 0 (
     echo %RED%[ERROR] CMake configuration failed!%RESET%
