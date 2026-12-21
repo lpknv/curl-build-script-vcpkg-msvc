@@ -7,7 +7,13 @@ Local build script `build.bat`. Not intended for upstream.
 1. **Git** to clone the repository.
 2. **Visual Studio 2022** with the "Desktop development with C++" workload. It provides the MSVC compiler and MSBuild.
 3. **CMake**, available in `PATH` (check with `cmake --version`).
-4. **vcpkg**, here installed at `C:\vcpkg-2026.06.24`. The script uses the toolchain file `C:/vcpkg-2026.06.24/scripts/buildsystems/vcpkg.cmake`.
+4. **vcpkg**, installed at the path set in `VCPKG_ROOT` at the top of the script (default: `C:/vcpkg-2026.06.24`). To install it:
+   ```bat
+   git clone https://github.com/microsoft/vcpkg.git C:\vcpkg-2026.06.24
+   C:\vcpkg-2026.06.24\bootstrap-vcpkg.bat
+   ```
+
+The script checks for Git, CMake and vcpkg at the start and stops with an installation hint if one is missing.
 
 ## Note on MSYS2
 
@@ -21,7 +27,7 @@ The script sets `-DCMAKE_IGNORE_PREFIX_PATH=C:/msys64/ucrt64`. This keeps CMake 
    cd curl
    ```
 2. Put `build.bat` in the repository root.
-3. Run it from an "x64 Native Tools Command Prompt for VS 2022" (or any shell with the MSVC environment set up):
+3. Run it:
    ```bat
    build.bat
    ```
@@ -39,5 +45,5 @@ The script stops running `curl.exe` processes, deletes `build\`, configures with
 
 ## Troubleshooting
 
-- `where libcurl.dll` shows which `libcurl.dll` files are found in `PATH`.
-- If configuration fails, check the vcpkg path in the script first.
+- `where.exe libcurl.dll` shows which `libcurl.dll` files are found in `PATH` (use `where.exe` in PowerShell).
+- If configuration fails, check the `VCPKG_ROOT` path at the top of the script first.
