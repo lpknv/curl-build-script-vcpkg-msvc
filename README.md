@@ -47,3 +47,6 @@ The script stops running `curl.exe` processes, deletes `build\`, configures with
 
 - `where.exe libcurl.dll` shows which `libcurl.dll` files are found in `PATH` (use `where.exe` in PowerShell).
 - If configuration fails, check the `VCPKG_ROOT` path at the top of the script first.
+
+For general CMake build instructions, see
+[docs/INSTALL-CMAKE.md](https://github.com/curl/curl/blob/master/docs/INSTALL-CMAKE.md).
