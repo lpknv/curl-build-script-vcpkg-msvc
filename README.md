@@ -1,6 +1,6 @@
 # Building curl on Windows (MSVC + vcpkg + CMake)
 
-Local build script `build-win.bat`. Not intended for upstream.
+Local build script `build.bat`. Not intended for upstream.
 
 ## Prerequisites
 
@@ -20,10 +20,10 @@ The script sets `-DCMAKE_IGNORE_PREFIX_PATH=C:/msys64/ucrt64`. This keeps CMake 
    git clone https://github.com/curl/curl.git
    cd curl
    ```
-2. Put `build-win.bat` in the repository root.
+2. Put `build.bat` in the repository root.
 3. Run it from an "x64 Native Tools Command Prompt for VS 2022" (or any shell with the MSVC environment set up):
    ```bat
-   build-win.bat
+   build.bat
    ```
 
 The script stops running `curl.exe` processes, deletes `build\`, configures with CMake, builds in Release mode, and finally runs `build\src\Release\curl.exe -V`.
