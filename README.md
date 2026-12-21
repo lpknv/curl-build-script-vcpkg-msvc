@@ -7,10 +7,10 @@ Local build script `build.bat`. Not intended for upstream.
 1. **Git** to clone the repository.
 2. **Visual Studio 2022** with the "Desktop development with C++" workload. It provides the MSVC compiler and MSBuild.
 3. **CMake**, available in `PATH` (check with `cmake --version`).
-4. **vcpkg**, installed at the path set in `VCPKG_ROOT` at the top of the script (default: `C:/vcpkg-2026.06.24`). To install it:
+4. **vcpkg**, installed at the path set in `VCPKG_ROOT` at the top of the script (default: `C:/vcpkg`). To install it:
    ```bat
-   git clone https://github.com/microsoft/vcpkg.git C:\vcpkg-2026.06.24
-   C:\vcpkg-2026.06.24\bootstrap-vcpkg.bat
+   git clone https://github.com/microsoft/vcpkg.git C:\vcpkg
+   C:\vcpkg\bootstrap-vcpkg.bat
    ```
 
 The script checks for Git, CMake and vcpkg at the start and stops with an installation hint if one is missing.
