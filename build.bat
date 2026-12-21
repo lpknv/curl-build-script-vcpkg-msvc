@@ -17,7 +17,7 @@ set "RED=%ESC%[91m"
 set "RESET=%ESC%[0m"
 set "BUILD_DIR=build"
 
-set "VCPKG_ROOT=C:/vcpkg-2026.06.24"
+set "VCPKG_ROOT=C:/vcpkg"
 
 where git >nul 2>&1
 if %errorlevel% neq 0 (
