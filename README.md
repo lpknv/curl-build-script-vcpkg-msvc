@@ -1,4 +1,4 @@
-# Building curl on Windows (MSVC + vcpkg + CMake)
+# Build script for [curl](https://github.com/curl/curl) on Windows (MSVC + vcpkg + CMake).
 
 Local build script `build.bat`. Not intended for upstream.
 
